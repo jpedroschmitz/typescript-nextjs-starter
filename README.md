@@ -33,7 +33,6 @@
 - 📏 Oxlint — To find and fix problems in your code
 - 💖 Oxfmt — High-performance formatter for consistent style
 - 🐶 Husky — For running scripts before committing
-- 🚓 Commitlint — To make sure your commit messages follow the convention
 - 🖌 Renovate — To keep your dependencies up to date
 - 🚫 lint-staged — Run Oxlint and Oxfmt against staged Git files
 - 👷 PR Workflow — Run Type Check & Linters on Pull Requests
@@ -151,10 +150,9 @@ It contains a default and minimal policy that you can customize to fit your appl
 
 ### Husky
 
-Husky is a tool that helps us run scrips before Git events. We have 3 hooks:
+Husky is a tool that helps us run scrips before Git events. We have 2 hooks:
 
 - `pre-commit` — (Disabled by default) Runs lint-staged to lint and format the files.
-- `commit-msg` — Runs commitlint to check if the commit message follows the conventional commit message format.
 - `post-merge` — Runs pnpm install to update the dependencies if there was a change in the `pnpm-lock.yaml` file.
 
 > Important note: Husky is disabled by default in the pre-commit hook. This is intention because most developers don't want to run lint-staged on every commit. If you want to enable it, run `echo 'HUSKY_ENABLED=true' > .husky/_/pre-commit.options`.
